@@ -4,7 +4,7 @@ A defensive machine learning web application built with **Streamlit** and **Logi
 
 ## Deployed App
 
-- **Live URL:** _Pending Streamlit Community Cloud deployment_
+- **Live URL:** https://trainlyzecreditcard-fraud-detection-vwtsntohg79zvpkdb3zbub.streamlit.app/
 
 ## Methodology & Features
 
