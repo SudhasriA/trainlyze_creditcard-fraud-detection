@@ -1,5 +1,7 @@
 # Credit Card Fraud Detection System
 
+> **Week 2 Project — Trainlyze Machine Learning Internship**
+
 A defensive machine learning web application built with **Streamlit** and **Logistic Regression** to detect fraudulent credit card transactions on highly skewed data.
 
 ## Deployed App
