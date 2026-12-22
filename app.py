@@ -1,10 +1,11 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import lightgbm as lgb
 from geopy.distance import geodesic
-model=joblib.load("fraud_detection_model.jb")
-encoder=joblib.load("label_encoder.jb")
+
+model = joblib.load("fraud_detection_model.jb")
+encoder = joblib.load("label_encoder.jb")
+threshold = joblib.load("threshold.jb")
 def haversine(lat1,lon1,lat2,lon2):
     return geodesic((lat1,lon1),(lat2,lon2)).km
 st.title("Fraud Detection System")
@@ -42,9 +43,11 @@ if st.button("Check For Fraud"):
             except ValueError:
                 input_data[col]=-1
         input_data['cc_num']=input_data['cc_num'].apply(lambda x:hash(x)%(10**2))
-        prediction=model.predict(input_data)[0]
-        result="Fraudulant Transaction" if prediction==1 else "Legitimate Transaction"
+        prob=model.predict_proba(input_data)[0][1]
+        prediction=1 if prob>=threshold else 0
+        result="Fraudulent Transaction" if prediction==1 else "Legitimate Transaction"
         st.subheader(f"Prediction: {result}")
+        st.write(f"Fraud Probability: {prob:.2%} (Decision Threshold: {threshold:.2f})")
     else:
         st.error("Please fill all required fields")
         
